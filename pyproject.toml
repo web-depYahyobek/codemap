@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codemap"
+version = "0.1.0"
+description = "Local-first codebase understanding: scan a project, map its structure, export agent context."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "CODEMAP contributors" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "typer>=0.12",
+    "pathspec>=0.12",
+    "tree-sitter>=0.25",
+    "tree-sitter-python>=0.23",
+    "tree-sitter-javascript>=0.23",
+    "tree-sitter-typescript>=0.23",
+    "tree-sitter-java>=0.23",
+    "tree-sitter-c>=0.23",
+    "tree-sitter-cpp>=0.23",
+    "tree-sitter-c-sharp>=0.23",
+    "tree-sitter-go>=0.23",
+    "tree-sitter-rust>=0.23",
+    "tree-sitter-php>=0.23",
+    "tree-sitter-ruby>=0.23",
+    "tree-sitter-kotlin>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+codemap = "codemap.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["codemap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

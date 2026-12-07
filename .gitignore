@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- CODEMAP additions ---
+# The generic "lib/" rule above must not hide frontend source folders.
+!web/src/lib/
+node_modules/
+web/dist/
+.codemap/
+codemap-context/
+*.sqlite
+*.sqlite-journal
+# Product spec is kept locally, not in the repo
+CODEMAP_Product_Blueprint.docx
