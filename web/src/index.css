@@ -1,1 +1,93 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+
+  --color-bg-0: #131419; /* activity bar, status bar */
+  --color-bg-1: #18191f; /* side panel, inspector */
+  --color-bg-2: #1d1e26; /* main area */
+  --color-bg-3: #24252f; /* inputs, cards */
+  --color-bg-4: #2c2e3a; /* hover */
+  --color-line: #2b2d39;
+  --color-line-strong: #3a3d4d;
+  --color-fg: #d6d8e2;
+  --color-fg-muted: #8c90a4;
+  --color-fg-faint: #5f6378;
+
+  --color-accent: #9d8cff; /* indigo / purple primary */
+  --color-accent-strong: #7f6cf2;
+  --color-accent-soft: #2d2852;
+  --color-nav: #5aa2ff; /* navigation links */
+  --color-ok: #4ec98b;
+  --color-warn: #e5b454;
+  --color-danger: #ef6b6b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg-2);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-radius: 3px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@layer components {
+  .panel-title {
+    @apply flex h-8 shrink-0 items-center justify-between px-3 text-[11px] font-semibold tracking-wider text-fg-muted uppercase;
+  }
+  .input {
+    @apply h-7 rounded border border-line bg-bg-3 px-2 text-[12px] text-fg placeholder:text-fg-faint focus:border-accent focus:outline-none;
+  }
+  .btn {
+    @apply inline-flex h-7 items-center gap-1.5 rounded border border-line-strong bg-bg-3 px-2.5 text-[12px] text-fg hover:bg-bg-4 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply inline-flex h-7 items-center gap-1.5 rounded bg-accent-strong px-3 text-[12px] font-medium text-white hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .icon-btn {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded text-fg-muted hover:bg-bg-4 hover:text-fg;
+  }
+  .chip {
+    @apply inline-flex h-6 items-center gap-1 rounded-full border border-line-strong px-2 text-[11px] text-fg-muted hover:text-fg aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-fg;
+  }
+  .row {
+    @apply flex w-full cursor-pointer items-center gap-1.5 px-2 text-left text-[12.5px] hover:bg-bg-3;
+  }
+  .row[aria-selected="true"] {
+    @apply bg-accent-soft text-fg;
+  }
+  .link {
+    @apply text-nav hover:underline;
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+  .card {
+    @apply rounded-md border border-line bg-bg-1 p-3;
+  }
+  .kbd {
+    @apply rounded border border-line-strong bg-bg-3 px-1 font-mono text-[10px] text-fg-muted;
+  }
+}

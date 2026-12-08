@@ -40,3 +40,9 @@ Owner: **lead**. Short, dated entries. Newest at the bottom.
     file is not flagged as unused (same-package Java/Kotlin/C# references need no import).
 16. In `/graph`, a node's `parent` is `null` when the parent is not in the returned node set, so
     Cytoscape compound parents are always valid.
+17. **Browser smoke test found a bug jsdom could not**: Cytoscape forces `position: relative` on
+    its container, which cancelled Tailwind's `absolute inset-0` and gave the map canvas 0 px
+    height. The container now sits inside an absolute wrapper with explicit `h-full w-full`.
+    UI changes that touch layout must be checked in a real browser, not only in Vitest.
+18. Verified in headless Chrome: a 1230-file project renders its file map in ~1.2 s with no main
+    thread block longer than ~0.6 s (fast folder-grid layout above 300 nodes).

@@ -233,3 +233,4 @@ codemap-context/
 *.sqlite-journal
 # Product spec is kept locally, not in the repo
 CODEMAP_Product_Blueprint.docx
+*.tsbuildinfo
