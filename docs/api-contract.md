@@ -154,7 +154,7 @@ non-`contains` edges (plus `contains` from a file to its top-level symbols in `o
 
 ### `GET /api/projects/{project_id}/dependencies?id=<node_id>&direction=in|out|both&depth=1`
 Transitive traversal over `imports` (file level) or `calls`/`extends` (symbol level), `depth`
-1..10 (default 1). `direction=in` = dependants (change impact).
+1..10 (default 1). `direction=in` = dependants (change impact). The root node itself is not listed in `nodes`.
 ```json
 {"root": "file:src/app/models.py", "direction": "in", "depth": 2,
  "nodes": [{"node": "Node", "distance": 1}],
@@ -191,6 +191,9 @@ Case-insensitive substring match; exact matches ranked first, then prefix, then 
                    "reason": "no project file imports it (review candidate)"}]}
 ```
 `files` sorted by `fan_in` desc then path.
+`reason` for entry points: `has_main` (parser found a program entry), `filename` (conventional
+name such as `main.*`, `index.*`, `app.*`) or `package.json` (`main`/`bin` field).
+Validation errors return `400` with `{"detail": "..."}` (not FastAPI's 422).
 
 ### `GET /api/projects/{project_id}/findings`
 ```json

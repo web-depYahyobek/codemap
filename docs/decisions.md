@@ -34,3 +34,9 @@ Owner: **lead**. Short, dated entries. Newest at the bottom.
     samples, tests/scanner), backend-agent (graph, storage, api, cli, export, tests/backend),
     ui-agent (web, tests/web). The lead took over the qa role: integration tests, README,
     privacy notes and the supported-languages table.
+14. **`go.mod` and `package.json` are read as data** by the indexer: the `module` line for Go
+    import resolution and `main`/`bin` for entry points. Nothing in them is executed.
+15. **Unused-file rule refinement**: a file reached by an `extends` or `calls` edge from another
+    file is not flagged as unused (same-package Java/Kotlin/C# references need no import).
+16. In `/graph`, a node's `parent` is `null` when the parent is not in the returned node set, so
+    Cytoscape compound parents are always valid.
