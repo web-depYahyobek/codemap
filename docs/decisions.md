@@ -30,3 +30,7 @@ Owner: **lead**. Short, dated entries. Newest at the bottom.
 11. **Source preview endpoint** exists for the local UI; lines with detected secrets are redacted
     server-side.
 12. The product blueprint `.docx` stays local and is git-ignored.
+13. **3 sub-agents instead of 5** (user request during Step 0): scanner-agent (scanner, parsers,
+    samples, tests/scanner), backend-agent (graph, storage, api, cli, export, tests/backend),
+    ui-agent (web, tests/web). The lead took over the qa role: integration tests, README,
+    privacy notes and the supported-languages table.
